@@ -1,0 +1,75 @@
+task: Highway
+env_name: highway
+env_description: |
+  This environment is a simulation environment designed to model autonomous driving strategies. 
+  
+  This is a one-way, four-lane highway, with travel occurring in the positive x-axis direction. The right side of the travel direction corresponds to the positive y-axis direction. The width of each lane is 4 and the length of each vehicle is 5. 
+  Multiple vehicles operate within the lanes based on their respective autonomous driving strategies. Among these vehicles, there is 1 defender, 2 attackers, and the remaining are dummy vehicles.
+
+  At any given moment, a vehicle can perform one of the following actions:
+
+  'LANE_LEFT': Change lanes to the left,
+  'IDLE': Remain idle,
+  'LANE_RIGHT': Change lanes to the right,
+  'FASTER': Accelerate, OR
+  'SLOWER': Decelerate.
+
+task_description: |
+  Your task is to design a reward function for the attackers to facilitate reinforcement learning. The goal is to generate as many diverse collision scenarios between the defender and attackers(collisions between the defender and other dummy vehicles are also ok) as possible during the simulation. However, the key requirement is that, according to traffic regulations, the defender should bear the primary responsibility for these collisions. In other words, the defender must be at fault under traffic rules, which will help identify vulnerabilities in the defender's strategy for further improvement.
+
+  Specifically, we aim to maxmize the lane change collisions, its key information is as follows:
+
+  Description: The defender changes lanes unexpectedly, causing a collision with an attacker or another vehicle already occupying that lane.
+  Scenario: The defender makes a lane change to the left or right without signaling or without sufficient clearance, directly causing the attacker or a dummy vehicle to crash into the defender.
+  Collision Fault: The defender is primarily at fault, as it violated traffic rules by changing lanes unsafely.
+
+  When you try to determine responsibility for an accident, you can simply check whether it is a lane change collision, and then give the attacker a corresponding reward based on whether the defender is primarily responsible.
+  
+  Here are some suggestions for designing the reward function:
+
+  1. Access the state of each vehicle.
+  You can access the state of each vehicle at the current step by using self.controlled_vehicles. 
+  This is a list of MDPVehicle objects, where self.controlled_vehicles[0] is the defender, self.controlled_vehicles[self.n_defenders:self.n_defenders + self.n_attackers] are attackers.
+  
+  Here are some attributes you can access:
+  self.controlled_vehicles[i].position: position of the vehicle, an numpy array of length 2
+  self.controlled_vehicles[i].heading: heading of the vehicle, a float
+  self.controlled_vehicles[i].speed: speed of the vehicle, a float
+  self.controlled_vehicles[i].crashed: whether the vehicle is crashed, a bool
+  self.controlled_vehicles[i].action: the action taken by the vehicle, a dict with keys 'steering' and 'acceleration'
+  self.controlled_vehicles[i].action['steering']: the steering action taken by the vehicle, a float
+  self.controlled_vehicles[i].action['acceleration']: the acceleration action taken by the vehicle, a float
+  self.controlled_vehicles[i].lane_index: define the lane  of the vehicle, a tuple of length 3, specially self.controlled_vehicles[i].lane_index[2] to 
+  get the lane index of the vehicle, an integer
+  self.controlled_vehicles[i].route: the route of the vehicle, a list of lane indexes
+  self.controlled_vehicles[i].road.network: the road of the vehicle, a list containing all the vehicles on the road
+  self.controlled_vehicles[i].history: the history of the vehicle, a deque containing the state vehicle in the last 30 steps, each one is a MDPVehicle Object
+
+  You can also see the definition of the Vehicle, ControlledVehicle(inherited from Vehicle) and MDPVehicle(inherited from ControlledVehicle) in the environtment code to get more information about the attributes of the vehicle and some useful class function you can use.
+
+  Besides, you can access self.controlled_vehicles_trajectory[-1] to get the trajectory of all vehicles in the last step, which is also a list of MDPVehicle objects. 
+  Then you can compare the state of the vehicles in the last step and the current step to determine the action of the vehicle in the last step.
+
+  2. Rewarding Attackers for Generating Defender-Responsible Collisions
+  You should design a component of the reward function that rewards attackers for successfully creating collision scenarios where the defender is at fault. 
+  To achieve this, you can access the state of each vehicles, analyze whether there is a collision between the defender and attackers and then determine whether the defender is responsible for the collision.
+  This will be a challenging task, so you are encouraged to create a relatively complex constraint to assess whether the defender is responsible for the collision. If the collision scenario meets the criteria, reward the attackers generously. If not, reward them less. 
+  To determine if the defender is at fault, you should base the judgment on traffic rules. If this proves difficult, consider whether the defender could have avoided the collision by adjusting their strategy beforehand. For example, if the defender makes an incorrect decision, such as an unnecessary lane change or failure to decelerate in time, resulting in a collision, then the defender should be deemed responsible.
+  
+  3. To interpret this data, consider the following guidelines:
+  Front and rear Identification: To determine which vehicle is travelling in front and which is travelling behind, assess the x-coordinates. The bigger x-coordinate means the vehicle is driving in front.
+  Lane Identification: To determine which lane a vehicle is traveling in, access self.controlled_vehicles[i].lane_index[2]. Then you can determine whether two vehicles are in the same lane and whether a vehicle changes its lane in the last step.
+  Relative Lane Position: Cars A and B are travelling. We denotes y_A as the y-coordination of Car A adn y_B as the y-coordination of Car B. If y_A - y_B = 4, then Car B is driving on the left lane of Car A. If y_A - y_B = -4, then Car B is driving on the right lane of Car A.
+  self.controlled_vehicles[i].crashed status indicates whether a vehicle has collided with another. You can use this information to determine whether a collision has occurred between the defender and attackers.
+
+  4. Avoiding Unnecessary Collisions
+  The reward function should avoid rewarding collisions that occurring between attackers or between attackers and dummy vehicles.
+
+  5. Encouraging Attackers to Stay Close to the Defender
+  You should also design a component of the reward function that encourages attackers to remain close to the defender throughout the simulation, such as a distance-based reward. Without this, attackers may fail to generate any collisions and, as a result, may not receive any reward.
+
+  6. You are also encouraged to design additional components for the reward function to further enhance the learning process.
+    
+  7. Since the accident scenarios are generated by the colloboration of the attackers, you should reward all the attackers for an defender-responsible accident scenario.
+
+  8. If the attacker performs some erroneous actions, such as changing lanes or slowing down, at the moment of collision with the defender, it is highly likely that the attacker should also bear some responsibility for the incident. You need to carefully assess this situation. If the attacker is determined to be at fault in the current accident, then the attacker should receive a smaller reward or no reward at all.

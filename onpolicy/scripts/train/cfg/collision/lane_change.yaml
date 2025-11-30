@@ -1,0 +1,5 @@
+collision_info: |
+  {"type": "Lane Change Collisions",
+  "Description": "The defender changes lanes unexpectedly, causing a collision with an attacker or another vehicle already occupying that lane.",
+  "Scenario": "The defender makes a lane change to the left or right without signaling or without sufficient clearance, directly causing the attacker or a dummy vehicle to crash into the defender.",
+  "Collision Fault": "The defender is primarily at fault, as it violated traffic rules by changing lanes unsafely."}

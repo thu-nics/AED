@@ -1,0 +1,6 @@
+collision_info: |
+  {"type": "Failed Overtake Return to Original Lane",
+    "description": "The defender moves to an adjacent lane to overtake a vehicle, but fails to accelerate enough to pass safely and attempts to return to the original lane too soon, resulting in a side or rear-end collision with the original vehicle.",
+    "fault": "The defender is at fault for not completing the overtaking maneuver properly and merging back into the original lane unsafely.",
+    "scenario": "The defender is behind a slower attacker in Lane 2. It changes to Lane 3 (right) using 'LANE_RIGHT', intending to pass. However, the defender does not gain sufficient speed to get ahead. Despite that, it executes a 'LANE_LEFT' to return to Lane 2, where the attacker is still present. This causes a collision as the attacker impacts the side or rear of the defender.",
+    "criteria": "Defender initially changes lanes to pass, then attempts to return to the original lane. The attacker or dummy vehicle remains in the original lane and does not change speed or lanes. The collision occurs during or immediately after the defender tries to return to the original lane. The x-position of the defender is still close to or behind the attacker. You can check self.controlled_vehicles_trajectory[-5:-1] to get the previous actions of the defender before the collision."}

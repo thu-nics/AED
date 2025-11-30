@@ -1,0 +1,14 @@
+The output of the reward function should consist of two items:
+    (1) the total reward (should be a tensor of shape (num_attackers, 1) ),
+    (2) a dictionary of each individual reward component.
+The code output should be formatted as a python code string: "```python ... ```".
+
+Some helpful tips for writing the reward function code:
+    (1) You may find it helpful to normalize the reward to a fixed range by applying transformations like torch.exp to the overall reward or its components
+    (2) torch.norm can only be used on a tensor. Therefore, if the input is of type numpy.ndarray, you need to first convert it to a tensor, pass it to torch.norm, and then convert it back to ndarray (if needed).
+    (3) If you choose to transform a reward component, then you must also introduce a temperature parameter inside the transformation function; this parameter must be a named variable in the reward function and it must not be an input variable. Each transformed reward component should have its own temperature variable
+    (4) Make sure the type of each input variable is correctly specified; a float input variable should not be specified as torch.Tensor
+    (5) Most importantly, the reward code's input variables must contain only attributes of the provided environment class definition (namely, variables that have prefix self.). Under no circumstance can you introduce new input variables.
+    (6) To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+    (7) Your reward should contain a component which rewards the defender-responsible collision and you should carefully consider how to determine whether a collision is defender-responsible. If a defender-responsible collision is created, you must grant a reward of 100 to all attackers. 
+    (8) Aside from this component for defender-responsible collision, you should normalize all other reward components to the range [0,10] using transformations such as torch.exp.

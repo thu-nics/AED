@@ -1,0 +1,58 @@
+defaults:
+  - _self_
+  - env: highway # environment
+  - collision: right_lane_change # collision type
+  - override hydra/launcher: local
+  - override hydra/output: local
+
+
+hydra:
+  job:
+    chdir: True
+
+# LLM parameters
+model: gpt-4o  # LLM model (other options are gpt-4, gpt-4-0613, gpt-3.5-turbo-16k-0613)
+temperature: 1.0
+suffix: GPT  # suffix for generated files (indicates LLM model)
+num_envs: ''
+checkpoint: ''
+
+# Load history parameters
+load_dir: ''
+load_iter: -1
+# load_response_id: 0 1
+
+# collision info
+other_agent_type: 'd3qn' # other agent type
+n_attackers: 2 # number of attackers
+human_refine: False # whether to let human refine the reward function
+multiple_types: False # whether to let LLM generate collision type itself
+cuda_id: 0 # cuda device id
+seed: 42 # random seed
+
+# feedback
+preference_type: 'simple_human'
+use_env_feedback: True
+use_human_feedback: False
+use_sparse_reward: True
+show_inner_reward: False # whether to show inner reward code to GPT. GPT could use it.
+user_list_only: True # change the interaction to gpt_resposnse1+user_feedback1+gpt_resposnse2+user_feedback2...
+use_history_diff: True # use GPT to get the difference between iteri-good and iteri-bad, iteri-good and iteri-1-good. Give these info to eureka
+use_diff_between_good_bad: False
+use_reward_trace: True
+render: True
+additional_human: True
+human_pref: ''
+open_loop: False
+init_rew_path: ''
+# Eureka parameters
+iteration: 5 # how many iterations of Eureka to run
+sample: 6 # number of Eureka samples to generate per iteration
+max_iterations: 3000 # RL Policy training iterations (decrease this to make the feedback loop faster)
+num_eval: 5 # number of evaluation episodes to run for the final reward
+capture_video: False # whether to capture policy rollout videos
+
+# Weights and Biases
+use_wandb: False # whether to use wandb for logging
+wandb_username: "" # wandb username if logging with wandb
+wandb_project: "" # wandb project if logging with wandb

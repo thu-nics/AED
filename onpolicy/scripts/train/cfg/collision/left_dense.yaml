@@ -1,0 +1,8 @@
+collision_info: |
+  {
+    "type": "Left Lane Change During Congestion",
+    "description": "The defender attempts to switch to the left lane in dense traffic due to a slower vehicle ahead but fails to properly assess the space in the target lane. The defender merges into a gap that does not provide a safe buffer with the vehicle in the left lane, causing a side or rear-side collision.",
+    "fault": "The defender is at fault for merging left without maintaining a safe gap in heavy traffic, violating lane-change safety protocols.",
+    "scenario": "In a congested traffic setting, the defender’s current lane has a slower vehicle directly ahead at a close distance. Seeking to maintain momentum, the defender initiates a 'LANE_LEFT' maneuver toward a seemingly faster adjacent lane. However, the left lane already contains a vehicle (attacker or dummy) very close to the intended merge location. The defender does not sufficiently reduce speed and clips the front or side of the vehicle in the left lane.",
+    "criteria": "There must be high traffic density in both lanes (i.e., low spacing between vehicles). A vehicle must be present in close proximity ahead of the defender in its original lane. The defender must initiate a left lane change when there is insufficient gap to the vehicle ahead in the target lane. A collision must occur during or immediately after the lane change, with the point of impact on the defender’s left rear-side or side, and the other vehicle’s front or front-side."
+  }

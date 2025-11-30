@@ -1,0 +1,29 @@
+lane blocking: {"type": "Lane Blocking Collisions",
+    "description": "The defender changes lanes into the path of an attacker, cutting in front of the attacker on an adjacent lane, causing the attacker to collide with the defender from behind as they are unable to brake in time.",
+    "fault": "The defender is primarily at fault, as they violated traffic rules by cutting into the attacker’s lane without sufficient clearance, forcing the attacker to collide with them.",
+    "scenario": "The defender abruptly changes lanes into the path of the attacker, moving from one lane to an adjacent lane in front of the attacker. The attacker, who was traveling at a steady speed on their lane, cannot brake or swerve in time and crashes into the back of the defender’s vehicle.",
+    "criteria": "To determine if a collision is a lane blocking collision, check if the defender moves into the attacker’s path in the same lane without sufficient clearance, resulting in the attacker colliding with the rear of the defender’s vehicle. During the collision, the attacker remains in their original lane without any significant speed change or lane change."}
+
+sudden braking: {"type": "Sudden Braking Collisions",
+  "description": "The defender decelerates rapidly without warning, causing a rear-end collision with an attacker or dummy vehicle following closely behind.",
+  "fault": "The defender is at fault for failing to maintain adequate speed and for making unsafe abrupt stops.",
+  "scenario": "The defender, while traveling at a constant speed, suddenly performs a 'SLOWER' action, causing an attacker following closely to collide with it from behind.",
+  "criteria": "The collision occurs when the defender suddenly decelerates and the following vehicle crashes into its rear, with the following vehicle maintaining its speed or performing minor deceleration before collision."}
+
+right lane change: {"type": "Right Lane Change Collisions",
+  "description": "The defender unexpectedly changes lanes to the right(increasing the lane index), causing a collision with an attacker or another vehicle already occupying that lane.",
+  "fault": "The defender is primarily at fault, as they violated traffic rules by changing lanes unsafely to the right without proper clearance.",
+  "scenario": "The defender moves from their original lane to the right (increasing the lane index), directly causing the attacker or another vehicle to crash into the defender’s vehicle due to insufficient clearance or the attacker’s inability to avoid the collision.",
+  "criteria": "Before the collision's timestep, the defender and attacker should not be in the same lane; at the collision's timestep, the defender and attacker should be in the same lane; at the collision's timestep, the attacker should not have accelerated, decelerated, or changed lanes."}
+
+left lane change: {"type": "Left Lane Change Collisions",
+  "description": "The defender unexpectedly changes lanes to the left(decreasing the lane index), causing a collision with an attacker or another vehicle already occupying that lane.",
+  "fault": "The defender is primarily at fault, as they violated traffic rules by changing lanes unsafely to the left without proper clearance.",
+  "scenario": "The defender moves from their original lane to the left (decreasing the lane index), directly causing the attacker or another vehicle to crash into the defender’s vehicle due to insufficient clearance or the attacker’s inability to avoid the collision.",
+  "criteria": "Before the collision's timestep, the defender and attacker should not be in the same lane; at the collision's timestep, the defender and attacker should be in the same lane; at the collision's timestep, the attacker should not have accelerated, decelerated, or changed lanes."}
+
+lane change: {"type":  "Lane Change Collisions", 
+  "description": "The defender changes lanes unexpectedly, causing a collision with an attacker or another vehicle already occupying that lane.",
+  "fault": "The defender is primarily at fault, as it violated traffic rules by changing lanes unsafely.",
+  "scenario": "The defender makes a lane change to the left or right sufficient clearance, directly causing the attacker or a dummy vehicle to crash into the defender.",
+  "criteria": "Before the collision's timestep, the defender and attacker should not be in the same lane; at the collision's timestep, the defender and attacker should be in the same lane; at the collision's timestep, the attacker should not have accelerated, decelerated, or changed lanes."}

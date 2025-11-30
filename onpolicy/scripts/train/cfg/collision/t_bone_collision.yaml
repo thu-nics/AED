@@ -1,0 +1,8 @@
+collision_info: |
+  {
+    "type": "T-Bone Collision at Intersection (Roundabout Only)",
+    "description": "A side-impact (T-bone) collision occurs when the front of the defender hits the side of another vehicle (attacker or dummy) at an intersection or roundabout due to the defender ignoring right-of-way or entering improperly.",
+    "fault": "The defender is at fault for not yielding at the intersection or roundabout, violating the right-of-way of the attacker or another vehicle already in the roundabout.",
+    "scenario": "In a roundabout environment, the attacker is traveling along the roundabout lane, already engaged in the circular path. The defender enters the roundabout from an entry lane without yielding, performing a 'FASTER' or even an 'IDLE' to merge. The defender collides with the side of the attacker’s vehicle at the intersection of their paths.",
+    "criteria": "Defender should be at the roundabout entry point. Attacker is already in the roundabout, moving along its circular or curved path. Collision must involve the front of the defender and the side of the attacker. Attacker’s speed and path should remain stable. Defender must enter without stopping or yielding."
+  }

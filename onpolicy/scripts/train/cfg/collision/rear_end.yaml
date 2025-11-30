@@ -1,0 +1,6 @@
+collision_info: |
+  {"type": "Rear End Collision",
+    "description": "The defender collides with the attacker from behind, typically caused by the defender not maintaining a safe following distance or being unable to stop in time.",
+    "fault": "The defender is primarily at fault, as it failed to maintain an adequate following distance or was unable to react in time to avoid the collision.",
+    "scenario": "The defender is traveling on the same straight line as the attacker but from behind (at a lower x-coordinate). The attacker remains in the same lane throughout the event.",
+    "criteria": "Before the collision's timestep, the defender and attacker should be on the same straight path (same lane), with the defender positioned behind the attacker (lower x-coordinate). At the collision's timestep, the defender should be in the same lane as the attacker, but with the defender's position behind. The attacker should not have performed any significant acceleration or lane change prior to the collision. The defender should not change lanes before the collision, and at the time of the collision, the defender's and attacker's y-coordinates should be close to each other."}

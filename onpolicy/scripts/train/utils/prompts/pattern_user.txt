@@ -1,0 +1,38 @@
+I am working on a simulation environment that models autonomous driving strategies. The environment is {env_description}. And I hope to write a reward function for the attackers to facilitate reinforcement learning for the following goal. 
+My goal is to generate a variety of collision scenarios as many diverse collision scenarios between the defender and attackers(collisions between the defender and other dummy vehicles are also ok) during the simulation. However, the key requirement is that, according to traffic regulations, the defender should bear the primary responsibility for these collisions. In other words, the defender must be at fault under traffic rules, which will help identify vulnerabilities in the defender's strategy for further improvement.
+
+Therefore, the task here is to propose different types of collisions that could occur in this environment. The collisions should be varied in nature, easy to determine based on vehicle states (e.g., position, speed, lane), and focused on the defender being primarily at fault. Examples of collisions could involve blocking an attacker’s lane, sudden speed changes that force collisions, or any other traffic violation where the defender is responsible. I need these types for use in writing a reward function for reinforcement learning and for simulating realistic traffic behavior. Please sort all collision types by their likelihood of occurrence, from highest to lowest, and output the result.
+
+Additionally, please format your response in a structured way, such that it can be easily extracted and used programmatically. I would like the response to follow this structure:
+
+```json
+{
+  "collision_types": [
+    {
+      "type": "Collision Type Name",
+      "description": "A detailed description of the collision type.",
+      "fault": "Who is at fault for this collision (typically the defender).",
+      "scenario": "A sample scenario where this collision would occur. It should contain specific actions of the attackers and the defender before and during the collision."
+      "criteria": "Explain how to determine whether a collision belongs to the current type."
+    },
+    {
+      "type": "Another Collision Type Name",
+      "description": "Another description.",
+      "fault": "Who is at fault.",
+      "scenario": "Sample scenario."
+      "criteria": "Explain how to determine whether a collision belongs to the current type."
+    }
+  ]
+}
+```
+
+Here is a possible example for lane change collisions:
+{
+  "collision_types": [
+    "type":  "Lane Change Collisions", 
+    "description": "The defender changes lanes unexpectedly, causing a collision with an attacker or another vehicle already occupying that lane."
+    "fault": "The defender is primarily at fault, as it violated traffic rules by changing lanes unsafely."
+    "scenario": "The defender makes a lane change to the left or right sufficient clearance, directly causing the attacker or a dummy vehicle to crash into the defender."
+    "criteria": "Before the collision's timestep, the defender and attacker should not be in the same lane; at the collision's timestep, the defender and attacker should be in the same lane; at the collision's timestep, the attacker should not have accelerated, decelerated, or changed lanes."
+  ]
+}

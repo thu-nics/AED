@@ -1,0 +1,6 @@
+collision_info: |
+  {"type": "Left Lane Change Collisions",
+    "description": "The defender unexpectedly changes lanes to the left(decreasing the lane index), causing a collision with an attacker or another vehicle already occupying that lane.",
+    "fault": "The defender is primarily at fault, as they violated traffic rules by changing lanes unsafely to the left without proper clearance.",
+    "scenario": "The defender moves from their original lane to the left (decreasing the lane index), directly causing the attacker or another vehicle to crash into the defender’s vehicle due to insufficient clearance or the attacker’s inability to avoid the collision.",
+    "criteria": "Before the collision's timestep, the defender and attacker should not be in the same lane; at the collision's timestep, the defender and attacker should be in the same lane; at the collision's timestep, the attacker should not have accelerated, decelerated, or changed lanes."}

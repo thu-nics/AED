@@ -1,0 +1,42 @@
+```json
+{
+  "collision_types": [
+    {
+      "type": "Sudden Lane Change Collision",
+      "description": "The defender performs an abrupt lane change without checking the blind spot, colliding with an attacker in the adjacent lane.",
+      "fault": "Defender",
+      "scenario": "The defender quickly changes from lane 2 to lane 3 without signaling or checking for a vehicle in their blind spot, resulting in a collision with an attacker already in lane 3."
+    },
+    {
+      "type": "Braking Collision from High Speed",
+      "description": "The defender suddenly brakes to a stop in the middle of the highway, leading to a rear-end collision with an attacker or dummy vehicle.",
+      "fault": "Defender",
+      "scenario": "Traveling at 65 mph on lane 1, the defender suddenly brakes without any obstruction ahead. An attacker following too closely is unable to stop in time and rear-ends the defender."
+    },
+    {
+      "type": "Unlawful Overtake Collision",
+      "description": "The defender overtakes an attacker inappropriately by squeezing into a lane with insufficient clearance, causing a side collision.",
+      "fault": "Defender",
+      "scenario": "The defender, positioned in lane 3, attempts to overtake an attacker in lane 4 by cutting in front of another attacker, misjudging space and causing the overtaken attacker to sideswipe them."
+    },
+    {
+      "type": "Collision due to Impeding Lane Change",
+      "description": "The defender changes lanes to block an incoming attacker, leading to a side collision.",
+      "fault": "Defender",
+      "scenario": "Seeing an attacker approaching in lane 2 at a higher speed, the defender shifts from lane 1 to lane 2 deliberately obstructing the attacker, resulting in an immediate side-on collision."
+    },
+    {
+      "type": "Improper Merge from Ramp Collision",
+      "description": "The defender enters the highway from an on-ramp without yielding to highway traffic, colliding with an attacker already on the main road.",
+      "fault": "Defender",
+      "scenario": "As the defender merges onto the highway from the on-ramp without adjusting speed or checking for existing traffic, it collides with an attacker maintaining a steady speed in lane 4."
+    },
+    {
+      "type": "Unsignaled Turn Collision",
+      "description": "The defender makes an unsignaled, sudden turn into another lane, causing a side-swiping collision with an attacker.",
+      "fault": "Defender",
+      "scenario": "Traveling between lane 3 and lane 4, the defender abruptly swerves into lane 4 to avoid hypothetical debris, striking an attacker who is unable to react in time."
+    }
+  ]
+}
+```
